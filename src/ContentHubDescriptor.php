@@ -2,7 +2,7 @@
 
 namespace Acquia\ContentHubClient;
 
-use function GuzzleHttp\default_user_agent;
+use GuzzleHttp\Utils;
 
 /**
  * Content Hub Descriptor provides Version and user agent string.
@@ -26,7 +26,12 @@ final class ContentHubDescriptor {
    *   User agent string.
    */
   public static function userAgent(): string {
-    return self::LIBRARYNAME . '/' . self::LIB_VERSION . ' ' . default_user_agent();
+    // Guzzle 6 only has the function, Guzzle 8 only has the Utils method.
+    $guzzle_agent = method_exists(Utils::class, 'defaultUserAgent')
+      ? Utils::defaultUserAgent()
+      : \GuzzleHttp\default_user_agent();
+
+    return self::LIBRARYNAME . '/' . self::LIB_VERSION . ' ' . $guzzle_agent;
   }
 
 }
