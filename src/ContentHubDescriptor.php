@@ -26,8 +26,12 @@ final class ContentHubDescriptor {
    *   User agent string.
    */
   public static function userAgent(): string {
-    $guzzleAgent = Utils::defaultUserAgent();
-    return self::LIBRARYNAME . '/' . self::LIB_VERSION . ' ' . $guzzleAgent;
+    // Guzzle 6 only has the function, Guzzle 8 only has the Utils method.
+    $guzzle_agent = method_exists(Utils::class, 'defaultUserAgent')
+      ? Utils::defaultUserAgent()
+      : \GuzzleHttp\default_user_agent();
+
+    return self::LIBRARYNAME . '/' . self::LIB_VERSION . ' ' . $guzzle_agent;
   }
 
 }
